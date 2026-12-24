@@ -14,7 +14,7 @@
 | 说明 | \* 共同第一作者；† 通讯作者 |
 | 项目主页 | https://pku-epic.github.io/NaVid/ |
 
-> 阅读方法参考同目录的 [如何阅读论文](./how-to-read-a-paper.md)。
+> 阅读方法参考 [如何阅读论文](../how-to-read-a-paper.md)。
 
 ## 二、研究背景与动机
 

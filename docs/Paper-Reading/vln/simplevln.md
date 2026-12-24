@@ -13,7 +13,7 @@
 | 通讯 | §共同第一作者；† 共同项目负责人；‡ 通讯作者。邮箱：honglyhly@gmail.com、xinuzprf@gmail.com |
 | 关键词 | 视觉语言导航（VLN）、多模态大模型（MLLM）、动作块（action chunking）、DAgger、强化学习 |
 
-> 阅读方法参考同目录的 [如何阅读论文](./how-to-read-a-paper.md)。
+> 阅读方法参考 [如何阅读论文](../how-to-read-a-paper.md)。
 
 ## 二、研究背景与核心问题
 

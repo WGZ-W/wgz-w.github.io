@@ -14,7 +14,7 @@
 | 代码与数据 | https://github.com/AirVLN/AirVLN |
 | 关键词 | 无人机（UAV）、空中视觉语言导航（Aerial VLN）、三维导航、仿真器、数据集、Look-ahead Guidance、CMA |
 
-> 阅读方法参考同目录的 [如何阅读论文](./how-to-read-a-paper.md)。
+> 阅读方法参考 [如何阅读论文](../how-to-read-a-paper.md)。
 
 ## 二、研究背景与动机
 
