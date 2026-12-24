@@ -1,0 +1,7272 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://wgz-w.github.io/Paper-Reading/vln/navila/">
+      
+      
+        <link rel="prev" href="../navid/">
+      
+      
+        <link rel="next" href="../openfly/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>NaVILA：用语言作为中层动作，统一 VLA 与腿足机器人运动控制 - 晚归舟的博客</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#navila-vla" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="晚归舟的博客" class="md-header__button md-logo" aria-label="晚归舟的博客" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            晚归舟的博客
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              NaVILA：用语言作为中层动作，统一 VLA 与腿足机器人运动控制
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../A-Notes/" class="md-tabs__link">
+          
+  
+  
+  A Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Algorithm/algorithm/" class="md-tabs__link">
+          
+  
+  
+  Algorithm
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Blogs/" class="md-tabs__link">
+          
+  
+  
+  Blogs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../BookList/English-novels/" class="md-tabs__link">
+          
+  
+  
+  BookList
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../BookMark/" class="md-tabs__link">
+          
+  
+  
+  BookMark
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Civil-Service-Examination/" class="md-tabs__link">
+          
+  
+  
+  Civil Service Examination
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Daily/" class="md-tabs__link">
+          
+  
+  
+  Daily
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Paper Reading
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Server/config_server/" class="md-tabs__link">
+          
+  
+  
+  Server
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Study/" class="md-tabs__link">
+          
+  
+  
+  Study
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../The-Power-of-Words/Good-sentence/" class="md-tabs__link">
+          
+  
+  
+  The Power of Words
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../Vim/basics/" class="md-tabs__link">
+          
+  
+  
+  Vim
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="晚归舟的博客" class="md-nav__button md-logo" aria-label="晚归舟的博客" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    晚归舟的博客
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    A Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../A-Notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生活指南 Life Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../A-Notes/daily-routine-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常作息
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../A-Notes/minihabit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    每日小习惯
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../A-Notes/personal-electronics-inventory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物品价值及使用年限
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../A-Notes/personal-salary-allocation-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    个人工资分配
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../A-Notes/shopping-principles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shopping principles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algorithm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Algorithm/algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blogs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blogs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index Page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/daily/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    日常作息 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/duan-she-li/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    断舍离
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/goods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    物品
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/how-to-read-paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    如何阅读论文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/how-to-sleep/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    如何养成早睡好习惯
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/life-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    生活和学习方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/minihabits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    微习惯
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/mkdocs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用 Material for MkDocs 创建网站
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/myfirst/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/sentences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    摘抄句子
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Blogs/works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    目前工作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BookList
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BookList
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookList/English-novels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English Novels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookList/Personal-growth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    个人成长
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookList/biography/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    人物传记
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookList/computer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookList/history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    历史
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookList/literature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文学
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookList/novels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    网络小说
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BookMark
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BookMark
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookMark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Some BookMarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookMark/blogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blogs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookMark/bookmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bookmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookMark/download-book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download Books
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookMark/manual-doc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual / Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../BookMark/study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Civil Service Examination
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Civil Service Examination
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Civil-Service-Examination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    公考复习计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Civil-Service-Examination/Data-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    资料分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Daily
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Daily
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12-15
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/A-Daily/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12-10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3_3" id="__nav_8_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    April
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    April
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/April/4-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4-27
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/April/4-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4-28
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/April/4-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4-29
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3_4" id="__nav_8_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    August
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    August
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/August/0829/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-08-29
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/August/0830/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-08-30
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/August/0831/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0831
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3_5" id="__nav_8_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    June
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    June
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/June/6-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6-23
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3_6" id="__nav_8_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    May
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    May
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/May/5-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5-4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/May/5-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5-5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3_7" id="__nav_8_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    October
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    October
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/October/1014/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1014
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/October/1015/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1015
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3_8" id="__nav_8_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    September
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    September
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/September/0901/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0901
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/September/0914/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0914
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/September/0916/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0916
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/September/0917/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0917
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/September/0918/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0918
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/September/0920/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0920
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/September/0921/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0921
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/September/0922/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0922
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/September/0924/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0924
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/September/0928/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0928
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2026/September/0929/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0929
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2027
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2027
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Daily/2027/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2027
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper Reading
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Paper Reading
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper Reading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-read-a-paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    如何阅读论文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9_3" id="__nav_9_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vln
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vln
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aerialvln/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AerialVLN：面向无人机的视觉语言导航
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NaVid：视频 VLM 规划下一步——仅靠单目 RGB 视频的连续环境视觉语言导航
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NaVILA：用语言作为中层动作，统一 VLA 与腿足机器人运动控制
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NaVILA：用语言作为中层动作，统一 VLA 与腿足机器人运动控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、论文信息
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、研究背景与动机
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、核心贡献
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、方法总结
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、方法总结">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 两级框架
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-vla-vlm-vla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 高层 VLA：把 VLM 改造为导航 VLA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 低层视觉运动策略
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 计算开销
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、实验设置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        六、主要结果
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="六、主要结果">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-vln-ce-table-ival-unseen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 VLN-CE 基准（Table I，val-unseen）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-table-ii" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 跨数据集泛化（Table II）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-table-iiiscanqa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 空间场景理解（Table III，ScanQA）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-table-v" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 低层策略对比（Table V）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-vln-ce-isaactable-iv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 VLN-CE-Isaac（Table IV）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-table-vi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 真实世界实验（Table VI）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        七、消融实验
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="七、消融实验">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-label-balancingtable-viir2r-ce-val-unseen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 数据混合与 label balancing（Table VII，R2R-CE val-unseen）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-table-viii" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 人类漫游视频（Table VIII）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-table-ix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 记忆帧数（Table IX）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        八、结论与意义
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        九、局限与个人思考
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十、可借鉴点
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十一、关联工作与关键词
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十二、引用格式
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openfly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenFly：面向空中视觉语言导航的综合平台、数据集与基准
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simplevln/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SimpleVLN：不改架构，释放原生 MLLM 的视觉语言导航能力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Server
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Server/config_server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    服务器配置环境
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Server/create_project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    创建或者修改项目
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Study
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/courses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Courses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/english/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn English
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matrix Analysis and Application
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/programming-language/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C and C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/study-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/training-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_9" id="__nav_11_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algorithm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Algorithm/algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_10" id="__nav_11_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deep Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Deep-Learning/deep-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Deep-Learning/loss-function/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    损失函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Deep-Learning/preliminary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预备知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Deep-Learning/pytorch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pytorch Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_10_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_10_5" id="__nav_11_10_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dive into deep learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_11_10_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_10_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dive into deep learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Deep-Learning/dive-into-deep-learning/linear-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    线性神经网络
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_11" id="__nav_11_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Git
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Git/connect-with-ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect With SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Git/git-basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Basic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Git/github-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Github Pages and Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Git/troubleshooting-ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_12" id="__nav_11_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/grub-theme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grub Theme Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_12_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_12_4" id="__nav_11_12_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ArchLinux Linux
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_11_12_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_12_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ArchLinux Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/ArchLinux-Linux/applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ArchLinux-Applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/ArchLinux-Linux/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ArchLinux Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/ArchLinux-Linux/desktop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ArchLinux-Desktop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/ArchLinux-Linux/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ArchLinux Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/ArchLinux-Linux/mysecond/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    My
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_12_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_12_5" id="__nav_11_12_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux Vbird
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_11_12_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_12_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux Vbird
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/Linux-Vbird/chapter-0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0 计算机概论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_12_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_12_6" id="__nav_11_12_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_11_12_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_12_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/Tools/dwm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dwm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/Tools/lazygit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lazygit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/Tools/nvim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neovim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/Tools/ranger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ranger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/Tools/tldr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tldr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/Tools/tmux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tmux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/Tools/v2raya/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    V2raya
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Linux/Tools/vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vscode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_13" id="__nav_11_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Machine Learning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Machine-Learning/machine-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_14" id="__nav_11_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Python/basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Python/classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Python/coding-style/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编码风格
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Python/data-structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Structures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Python/more-control-flow-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    More Control Flow Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Python/pycharm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyCharm 自动处理相邻文件夹包引用的原理详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Study/Python/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Power of Words
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The Power of Words
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../The-Power-of-Words/Good-sentence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    好句子
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../The-Power-of-Words/Music/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    音乐
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Vim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Vim/basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Vim/comments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim 快速注释
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Vim/vim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_13_4" id="__nav_13_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User doc
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_13_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User doc
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Vim/User-doc/usr_01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usr 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Vim/User-doc/usr_03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 Moving around
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、论文信息
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、研究背景与动机
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、核心贡献
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、方法总结
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、方法总结">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 两级框架
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-vla-vlm-vla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 高层 VLA：把 VLM 改造为导航 VLA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 低层视觉运动策略
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 计算开销
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、实验设置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        六、主要结果
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="六、主要结果">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-vln-ce-table-ival-unseen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 VLN-CE 基准（Table I，val-unseen）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-table-ii" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 跨数据集泛化（Table II）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-table-iiiscanqa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 空间场景理解（Table III，ScanQA）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-table-v" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 低层策略对比（Table V）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-vln-ce-isaactable-iv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 VLN-CE-Isaac（Table IV）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-table-vi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 真实世界实验（Table VI）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        七、消融实验
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="七、消融实验">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-label-balancingtable-viir2r-ce-val-unseen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 数据混合与 label balancing（Table VII，R2R-CE val-unseen）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-table-viii" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 人类漫游视频（Table VIII）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-table-ix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 记忆帧数（Table IX）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        八、结论与意义
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        九、局限与个人思考
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十、可借鉴点
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十一、关联工作与关键词
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十二、引用格式
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Paper Reading
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../aerialvln/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Vln
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="navila-vla">NaVILA：用语言作为中层动作，统一 VLA 与腿足机器人运动控制</h1>
+<blockquote>
+<p><strong>一句话总结：</strong> NaVILA 把视觉语言导航从「预测底层动作」改为「<strong>用自然语言输出中层动作</strong>」（如 “turn right 30°”“move forward 75cm”），再由一个<strong>单阶段训练的视觉强化学习运动策略</strong>执行；该框架将 VILA 微调为 VLA，结合 2K 条 YouTube 人类漫游视频、R2R-CE / RxR-CE 仿真数据和 ScanQA 等辅助数据，在 R2R-CE / RxR-CE val-unseen 上达到 <strong>54.0% / 49.3% SR</strong>（较 NaVid 提升 17 / 约 10 个点），并提出 <strong>VLN-CE-Isaac</strong> 基准，在四足 Unitree Go2 与人形机器人（Unitree H1 / Booster T1）上完成真实世界部署，实机 25 条指令 SR <strong>88%</strong>、复杂指令 <strong>75%</strong>。</p>
+</blockquote>
+<h2 id="_1">一、论文信息</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标题</td>
+<td>NaVILA: Legged Robot Vision-Language-Action Model for Navigation</td>
+</tr>
+<tr>
+<td>编号</td>
+<td>arXiv:2412.04453v2 [cs.RO]（cs.CV），2025-02-17（v1：2024-12-05）</td>
+</tr>
+<tr>
+<td>发表</td>
+<td>RSS 2025（Robotics: Science and Systems）</td>
+</tr>
+<tr>
+<td>作者</td>
+<td>An-Chieh Cheng^{1<em>}, Yandong Ji^{1</em>}, Zhaojing Yang^{2*}, Zaitian Gongye^{1}, Xueyan Zou^{1}, Jan Kautz^{3}, Erdem Bıyık^{2}, Hongxu Yin^{3†}, Sifei Liu^{3†}, Xiaolong Wang^{1,3†}</td>
+</tr>
+<tr>
+<td>单位</td>
+<td>1. UC San Diego；2. USC；3. NVIDIA</td>
+</tr>
+<tr>
+<td>说明</td>
+<td>* 共同第一作者（按字母序）；† 共同指导</td>
+</tr>
+<tr>
+<td>项目主页</td>
+<td>https://navila-bot.github.io/ （论文称发表后将开源训练代码与数据）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>阅读方法参考 <a href="../../how-to-read-a-paper/">如何阅读论文</a>。</p>
+</blockquote>
+<h2 id="_2">二、研究背景与动机</h2>
+<p><strong>任务背景。</strong> 视觉语言导航（VLN）要求机器人依据自然语言指令、在不提供地图的未见环境中导航，是具身智能的基础能力。本文把 VLN 从轮式/室内智能体进一步推进到<strong>腿式机器人</strong>（四足、人形）：腿足结构能通过更杂乱、更崎岖的场景，但也把「语言 → 关节级控制」的链路拉得更长。</p>
+<p><strong>现有做法的两难。</strong></p>
+<ul>
+<li><strong>端到端 VLA</strong>（RT-2、OpenVLA 等）把通用 VLM 用机器人示范微调，直接输出低层/量化动作 token。这种「推理与执行合在一个模型」很吸引人，但作者认为值得追问：<blockquote>
+<p><em>Is there a better way to represent actions beyond the quantized low-level commands?</em>
+LLM / VLM 本质上是在自然语言上训练的，强行让它输出精确的非语言动作，可能挤占其推理能力。</p>
+</blockquote>
+</li>
+<li><strong>现有 VLN 方法</strong>（尤其是基于 simulator 预训练 waypoint predictor 的方法）在 Habitat 中只做高层规划，不处理底层运动与避障；且依赖仿真器特定数据，迁移到真实机器人时泛化受限。</li>
+</ul>
+<p><strong>本文思路。</strong> 受 SpatialVLM、SpatialRGPT 等空间/距离推理工作启发，NaVILA 提出<strong>两级（two-level）框架</strong>：</p>
+<ul>
+<li>高层：VLM 输出<strong>带空间信息的中层语言动作</strong>（含前进距离、转向角度）；</li>
+<li>低层：视觉运动策略（locomotion policy）把语言动作转成速度指令并跟踪，完成真实关节控制与避障。</li>
+</ul>
+<h2 id="_3">三、核心贡献</h2>
+<ol>
+<li><strong>两级 VLA + 运动控制框架。</strong> 把动作表示为语言形式的中层指令，而非底层量化动作；VLA 与低层策略解耦，换一个低层策略即可迁移到不同机器人（同一 VLA 直接部署到 Go2、H1、Booster T1）。</li>
+<li><strong>把人类视频直接用于连续环境导航训练。</strong> 从 2K 条 YouTube 第一人称漫游视频出发，用熵采样 + MASt3R 度量位姿估计提取逐步动作，再由 VLM 描述、LLM 改写生成指令，得到 20K 条真实场景轨迹——作者称这是<strong>首个直接基于人类视频训练连续环境导航模型</strong>的工作。</li>
+<li><strong>多样化的 SFT 数据混合与导航提示设计。</strong> 仿真导航数据（R2R-CE / RxR-CE）、真实人类视频、辅助任务（EnvDrop 增强指令、轨迹摘要、ScanQA）与通用 VQA 混合；用文本提示区分「历史观测」与「当前观测」，不引入额外特殊 token。</li>
+<li><strong>单阶段视觉运动策略。</strong> 基于 LiDAR 点云构建 2.5D 高度图，用 PPO 单阶段端到端训练（不做 teacher–student 蒸馏），在 Isaac Lab 中直接学避障与崎岖地形行走。</li>
+<li><strong>VLN-CE-Isaac 基准。</strong> 基于 Isaac Sim 构建高保真、含低层关节控制与物理交互的 VLN 基准，支持不同机器人平台评估。</li>
+</ol>
+<h2 id="_4">四、方法总结</h2>
+<h3 id="41">4.1 两级框架</h3>
+<pre><code class="language-text">指令 I + 历史帧 + 当前帧 ------&gt; VLA（VILA-8B 微调）
+                                      │ 输出中层语言动作：&quot;Turn right 30 degrees.&quot; / &quot;Move forward 75 cm.&quot;
+                                      ▼
+                         低层视觉运动策略（PPO，LiDAR 高度图）
+                                      │ 映射为速度指令：{0.5 m/s, ±π/6 rad/s, 0}
+                                      ▼
+                             关节位置目标 q_d ∈ R^12 → 机器人执行
+</code></pre>
+<p><strong>三个优势（论文归纳）：</strong></p>
+<ol>
+<li><strong>跨机器人复用</strong>：VLA 只输出与本体无关的中层语言动作，更换低层策略即可换机器人；</li>
+<li><strong>可吸收异构数据</strong>：语言形式的中层动作让视频、QA、推理数据都能参与训练，不易过拟合到特定底层动作；</li>
+<li><strong>双时间尺度</strong>：VLA 大而慢，低频输出高层指令；运动策略实时运行，处理避障与鲁棒性。</li>
+</ol>
+<h3 id="42-vla-vlm-vla">4.2 高层 VLA：把 VLM 改造为导航 VLA</h3>
+<ul>
+<li><strong>骨干：</strong> VILA（图像系 VLM，而非视频编码器；作者认为图像 VLM 预训练更充分、泛化更强）。结构为视觉编码器 → MLP projector → LLM；SFT 时三者全部解冻。</li>
+<li><strong>导航提示（Navigation Prompt）：</strong> 最新的第 <code>t</code> 帧作为<strong>当前观测</strong>，前 <code>t-1</code> 帧中均匀采样并保留首帧作为<strong>历史观测</strong>；用文本提示（如 “You have been given a video of historical observations: … and current observation: …”）区分两者，不新增特殊 token，保持输入输出都在语言域。</li>
+<li><strong>视觉 token 预算：</strong> 每帧 196 tokens，历史 <code>t</code> 帧共 <code>196 × t</code> tokens；实验中 <code>t</code> 取 8–64。</li>
+<li><strong>输出与解析：</strong> LLM 输出自然语言动作，用<strong>正则表达式解析器</strong>抽取动作类型与参数（距离/角度）；作者称所有实验中的动作均成功解析。真实世界实验因延迟限制使用 8 帧记忆。</li>
+<li><strong>训练：</strong> 从 VILA 第二阶段模型初始化，在 SFT 数据混合上训练 1 个 epoch；学习率 <code>1e-4</code>、cosine decay、warmup 0.03。</li>
+</ul>
+<p><strong>SFT 数据混合（四类）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真实视频导航数据</td>
+<td>2K 条 YouTube 第一人称漫游视频 → 熵采样（entropy-based sampling）得到 20K 条轨迹 → MASt3R 估计相机位姿提取逐步动作 → VLM 生成描述、LLM 改写指令</td>
+<td>引入真实场景与人类行为，提升泛化（尤其户外）</td>
+</tr>
+<tr>
+<td>仿真导航数据</td>
+<td>R2R-CE、RxR-CE；用最短路径跟随器沿测地线生成动作序列；<strong>合并连续动作</strong>（最多 3 步，如两步 25 cm 合并为一步 50 cm）；对 stop 等类别做 <strong>label rebalancing</strong></td>
+<td>提供大规模连续动作监督、覆盖不同距离/角度取值</td>
+</tr>
+<tr>
+<td>辅助导航数据</td>
+<td>EnvDrop 增强指令、<strong>轨迹摘要</strong>任务（给历史帧预测指令）、ScanQA 多视角问答</td>
+<td>增强场景理解与指令格式熟悉度</td>
+</tr>
+<tr>
+<td>通用 VQA</td>
+<td>通用视觉问答数据</td>
+<td>保留世界知识与泛化能力</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43">4.3 低层视觉运动策略</h3>
+<ul>
+<li><strong>平台：</strong> Unitree Go2，18 DoF（基座 6 + 四腿各 3）；训练时基座 6 DoF 不约束，策略只控制 12 个腿部关节。</li>
+<li><strong>感知：</strong> Unitree L1 LiDAR，360° × 90° 视场、15 Hz 点云。<strong>不用 RGB/深度，而是构建 2.5D 高度图</strong>：体素 0.06 m，每格取范围内最低值，再对最近 5 帧点云做最大值滤波平滑。作者指出高度图能检测透明玻璃（深度与 RGB 容易失效），且强光下稳定。</li>
+<li><strong>动作与观测：</strong> 动作 <code>a = q_d ∈ R^12</code>（期望关节位置），经刚度/阻尼转为力矩。Actor 只看真机可得信息（本体感觉历史、指令速度、高度图）；Critic 额外看特权地形高度扫描。</li>
+<li><strong>训练：</strong> <strong>单阶段 PPO</strong>（不做两阶段蒸馏），在 flat / rough / slope / obstacle 地形上训练，配合域随机化（质量 [-3,3]、地面摩擦 [0.4,4.0]、电机强度 [0.9,1.1] 等）；Isaac Lab ray-casting 下吞吐 &gt;60K FPS（RTX 4090）。</li>
+<li><strong>高层指令 → 速度：</strong> <code>move forward → 0.5 m/s</code>，<code>turn left / right → ±π/6 rad/s</code>，<code>stop → 0</code>，按 VLA 给出的距离/角度换算执行时长。</li>
+</ul>
+<h3 id="44">4.4 计算开销</h3>
+<ul>
+<li>VLA 前两阶段继承 VILA：第一阶段 connector 初始化 4 小时，第二阶段视觉语言预训练 30 小时（16 节点 × 8×A100）；SFT 阶段 4 节点 × 8×A100、18 小时。</li>
+<li>推理：单张 RTX 4090 约 <strong>1 FPS</strong>。</li>
+<li><strong>AWQ 量化</strong>（FP16 → W4A16）：延迟 594.58 → <strong>367.80 ms</strong>，显存 18.5 → <strong>8.6 GB</strong>，R2R-CE SR 49.7 → 48.2（NE 5.37 → 5.66），性能基本保持，为机载部署做准备。</li>
+</ul>
+<h2 id="_5">五、实验设置</h2>
+<ul>
+<li><strong>基准：</strong> R2R-CE、RxR-CE 的 <code>val-unseen</code>（Habitat）；ScanQA validation（空间场景理解）；<strong>VLN-CE-Isaac</strong>（新提出，Isaac Sim）。</li>
+<li><strong>指标：</strong> NE↓、OS↑、SR↑、SPL↑、nDTW↑；ScanQA 用 BLEU-4 / ROUGE / CIDEr / METEOR / EM。</li>
+<li><strong>VLN-CE-Isaac：</strong> 从 R2R val-unseen 的 1,839 条轨迹中筛出 1,077 条网格质量良好、可通行的轨迹；在 Go2 与 Unitree H1 上评估，对比 blind（仅本体感觉）策略与 Oracle（理想执行）。</li>
+</ul>
+<h2 id="_6">六、主要结果</h2>
+<h3 id="61-vln-ce-table-ival-unseen">6.1 VLN-CE 基准（Table I，val-unseen）</h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>额外输入</th>
+<th>R2R-CE NE↓</th>
+<th>OS↑</th>
+<th>SR↑</th>
+<th>SPL↑</th>
+<th>RxR-CE NE↓</th>
+<th>SR↑</th>
+<th>SPL↑</th>
+<th>nDTW↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NaVid</td>
+<td>仅 S.RGB</td>
+<td>5.47</td>
+<td>49.0</td>
+<td>37.0</td>
+<td>35.0</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>AO-Planner</td>
+<td>S.RGB+Pano</td>
+<td>5.55</td>
+<td>59.0</td>
+<td>47.0</td>
+<td>33.0</td>
+<td>7.06</td>
+<td>43.3</td>
+<td>30.5</td>
+<td>50.1</td>
+</tr>
+<tr>
+<td>CMA*（waypoint）</td>
+<td>S.RGB+Pano+Depth+Odo</td>
+<td>6.20</td>
+<td>52.0</td>
+<td>41.0</td>
+<td>36.0</td>
+<td>8.76</td>
+<td>26.5</td>
+<td>22.1</td>
+<td>47.0</td>
+</tr>
+<tr>
+<td>BEVBert*（waypoint）</td>
+<td>S.RGB+Pano+Depth+Odo</td>
+<td>4.57</td>
+<td>67.0</td>
+<td>59.0</td>
+<td>50.0</td>
+<td>4.00</td>
+<td>68.5</td>
+<td>-</td>
+<td>69.6</td>
+</tr>
+<tr>
+<td>ETPNav*（waypoint）</td>
+<td>S.RGB+Pano+Depth+Odo</td>
+<td>4.71</td>
+<td>65.0</td>
+<td>57.0</td>
+<td>49.0</td>
+<td>5.64</td>
+<td>54.7</td>
+<td>44.8</td>
+<td>61.9</td>
+</tr>
+<tr>
+<td>HNR*（waypoint）</td>
+<td>S.RGB+Pano+Depth+Odo</td>
+<td>4.42</td>
+<td>67.0</td>
+<td>61.0</td>
+<td>51.0</td>
+<td>5.50</td>
+<td>56.3</td>
+<td>46.7</td>
+<td>63.5</td>
+</tr>
+<tr>
+<td><strong>NaVILA</strong></td>
+<td><strong>仅 S.RGB</strong></td>
+<td><strong>5.22</strong></td>
+<td><strong>62.5</strong></td>
+<td><strong>54.0</strong></td>
+<td><strong>49.0</strong></td>
+<td><strong>6.77</strong></td>
+<td><strong>49.3</strong></td>
+<td><strong>44.0</strong></td>
+<td><strong>58.8</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>相比此前最好的单视角方法 <strong>NaVid</strong>（37.0 SR / 35.0 SPL），NaVILA SR 提升 <strong>+17.0</strong>、SPL <strong>+14.0</strong>；RxR-CE SPL 44.0（论文称较 NaVid 大幅领先）。</li>
+<li>在<strong>所有不使用仿真器预训练 waypoint predictor</strong> 的方法中，NaVILA 超过全部对手（如 AO-Planner 47.0、Seq2Seq 25.0、CMA 32.0）；但整体仍低于使用 waypoint predictor + 全景/深度/里程计的 HNR<em>（61.0）、BEVBert</em>（59.0），读表时需注意区分这两组。</li>
+<li>仅用单目 RGB，不依赖全景、深度、里程计或 waypoint predictor。</li>
+</ul>
+<h3 id="62-table-ii">6.2 跨数据集泛化（Table II）</h3>
+<p>只用 R2R 训练、不在 RxR 上训练，直接评测 RxR val-unseen：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>NE↓</th>
+<th>OS↑</th>
+<th>SR↑</th>
+<th>SPL↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NaVid</td>
+<td>8.41</td>
+<td>34.5</td>
+<td>23.8</td>
+<td>21.2</td>
+</tr>
+<tr>
+<td><strong>NaVILA</strong></td>
+<td><strong>8.78</strong></td>
+<td><strong>46.8</strong></td>
+<td><strong>34.3</strong></td>
+<td><strong>28.2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>SR 提升约 <strong>10.5 个点</strong>（论文称 10%），但 NE 略差于 NaVid。另外在 R2R 训练中只用 RxR 数据也可获得 R2R-CE 31.5 SR（Table VII），说明导航知识可跨数据集迁移。</p>
+<h3 id="63-table-iiiscanqa">6.3 空间场景理解（Table III，ScanQA）</h3>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>输入</th>
+<th>BLEU-4↑</th>
+<th>ROUGE↑</th>
+<th>CIDEr↑</th>
+<th>METEOR↑</th>
+<th>EM↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NaviLLM（VLA 对照）</td>
+<td>图像</td>
+<td>12.0</td>
+<td>38.4</td>
+<td>75.9</td>
+<td>15.4</td>
+<td>23.0</td>
+</tr>
+<tr>
+<td>3D-LLM（BLIP2-flanT5）*</td>
+<td>3D</td>
+<td>12.0</td>
+<td>35.7</td>
+<td>69.4</td>
+<td>14.5</td>
+<td>20.5</td>
+</tr>
+<tr>
+<td>LEO</td>
+<td>3D</td>
+<td>13.2</td>
+<td>49.2</td>
+<td>101.4</td>
+<td>20.0</td>
+<td>24.5</td>
+</tr>
+<tr>
+<td><strong>NaVILA（8 frames）</strong></td>
+<td>图像</td>
+<td>14.8</td>
+<td>46.4</td>
+<td>95.1</td>
+<td>18.7</td>
+<td>27.0</td>
+</tr>
+<tr>
+<td><strong>NaVILA（64 frames）</strong></td>
+<td>图像</td>
+<td><strong>16.9</strong></td>
+<td><strong>49.3</strong></td>
+<td><strong>102.7</strong></td>
+<td><strong>20.1</strong></td>
+<td><strong>28.6</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>相比 VLA 基线 NaviLLM，CIDEr 提升约 27 点；仅用多视角 RGB 即超过多数需要 3D 扫描 / RGB-D / 位姿输入的 3D 大模型，CIDEr 略高于 LEO。</li>
+</ul>
+<h3 id="64-table-v">6.4 低层策略对比（Table V）</h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>线速度误差↓</th>
+<th>角速度误差↓</th>
+<th>碰撞率↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROA (w/ BC Loss)</td>
+<td>0.189</td>
+<td>0.152</td>
+<td>3.25</td>
+</tr>
+<tr>
+<td>ROA</td>
+<td>0.161</td>
+<td>0.152</td>
+<td>3.09</td>
+</tr>
+<tr>
+<td><strong>NaVILA</strong></td>
+<td><strong>0.066</strong></td>
+<td><strong>0.113</strong></td>
+<td><strong>0.81</strong></td>
+</tr>
+</tbody>
+</table>
+<p>单阶段策略在三项指标上全面优于两阶段蒸馏方法 ROA，碰撞率降至约 1/4。</p>
+<h3 id="65-vln-ce-isaactable-iv">6.5 VLN-CE-Isaac（Table IV）</h3>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>本体感觉</th>
+<th>LiDAR 高度图</th>
+<th>NE↓</th>
+<th>OS↑</th>
+<th>SR↑</th>
+<th>SPL↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oracle</td>
+<td>-</td>
+<td>-</td>
+<td>5.25</td>
+<td>59.8</td>
+<td>51.3</td>
+<td>46.9</td>
+</tr>
+<tr>
+<td><strong>Unitree Go2</strong> NaVILA-Blind</td>
+<td>✓</td>
+<td>-</td>
+<td>6.03</td>
+<td>49.0</td>
+<td>36.2</td>
+<td>33.3</td>
+</tr>
+<tr>
+<td><strong>Unitree Go2</strong> NaVILA-Vision</td>
+<td>✓</td>
+<td>✓</td>
+<td><strong>5.49</strong></td>
+<td><strong>58.7</strong></td>
+<td><strong>50.2</strong></td>
+<td><strong>45.5</strong></td>
+</tr>
+<tr>
+<td><strong>Unitree H1</strong> NaVILA-Blind</td>
+<td>✓</td>
+<td>-</td>
+<td>7.67</td>
+<td>33.3</td>
+<td>24.4</td>
+<td>21.0</td>
+</tr>
+<tr>
+<td><strong>Unitree H1</strong> NaVILA-Vision</td>
+<td>✓</td>
+<td>✓</td>
+<td><strong>5.86</strong></td>
+<td><strong>54.6</strong></td>
+<td><strong>45.3</strong></td>
+<td><strong>40.3</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>视觉策略相比 blind 策略 SR 提升 <strong>+14.0（Go2）/ +21.0（H1）</strong>：高层 VLA 没检测到的障碍，视觉运动策略能自主绕开（Fig. 8）。</li>
+<li>相比 Oracle 理想执行，Go2 低 15 个点、H1 低 27 个点，体现真实物理控制带来的难度；人形 H1 因体积更大 SR 低于四足 Go2。</li>
+</ul>
+<h3 id="66-table-vi">6.6 真实世界实验（Table VI）</h3>
+<ul>
+<li>设置：<strong>25 条指令 × 每条重复 3 次</strong>；覆盖 Workspace、Home、Outdoor 三类环境；Simple（1–2 个导航命令）与 Complex（3 个及以上命令、需跨房间/绕地标）两类任务；对比 GPT-4o。</li>
+<li>主平台 Unitree Go2，另在 <strong>Booster T1 人形机器人</strong>上<strong>不重新训练</strong>直接复用同一 VLA。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>机器人 / 模型</th>
+<th>Workspace Simple SR</th>
+<th>Workspace Complex SR</th>
+<th>Home Simple SR</th>
+<th>Home Complex SR</th>
+<th>Outdoor Simple SR</th>
+<th>Outdoor Complex SR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Go2 · GPT-4o</td>
+<td>0.67</td>
+<td>0.33</td>
+<td>0.53</td>
+<td>0.00</td>
+<td>0.67</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td>Go2 · NaVILA †</td>
+<td>0.60</td>
+<td>0.73</td>
+<td>0.47</td>
+<td>0.40</td>
+<td>0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td><strong>Go2 · NaVILA</strong></td>
+<td><strong>1.00</strong></td>
+<td><strong>0.80</strong></td>
+<td><strong>1.00</strong></td>
+<td><strong>0.67</strong></td>
+<td><strong>1.00</strong></td>
+<td><strong>0.83</strong></td>
+</tr>
+<tr>
+<td>T1 · GPT-4o</td>
+<td>0.67</td>
+<td>0.13</td>
+<td>-</td>
+<td>-</td>
+<td>0.44</td>
+<td>-</td>
+</tr>
+<tr>
+<td>T1 · NaVILA †</td>
+<td>0.40</td>
+<td>0.62</td>
+<td>-</td>
+<td>-</td>
+<td>0.22</td>
+<td>-</td>
+</tr>
+<tr>
+<td><strong>T1 · NaVILA</strong></td>
+<td><strong>0.93</strong></td>
+<td><strong>0.67</strong></td>
+<td>-</td>
+<td>-</td>
+<td><strong>0.89</strong></td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>（Table VI 未报告 Outdoor 列的 NE；<code>†</code> 为未使用人类漫游视频训练的模型。）</p>
+<ul>
+<li>全文摘要：实机 25 条指令整体 <strong>SR 88%</strong>，复杂指令 <strong>75%</strong>；室外场景加入人类视频后从 0 提升到 1.00 / 0.83，是最能体现人类视频价值的场景。</li>
+<li>定性展示（Fig. 1、Fig. 7、Fig. 9）：接入语音识别（Whisper）实现 “Hey Robot!” 语音指令；可穿行杂乱实验室、窄通道、上下楼梯、草地/沙地/坡道、强光与透明玻璃附近避障；跨房间长程指令。</li>
+<li>失败案例（Fig. 13）：机器人按提示行进后偏离路线，缺乏有效的<strong>纠错 / 回退</strong>能力，最终未找到卧室。</li>
+</ul>
+<h2 id="_7">七、消融实验</h2>
+<h3 id="71-label-balancingtable-viir2r-ce-val-unseen">7.1 数据混合与 label balancing（Table VII，R2R-CE val-unseen）</h3>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>NE↓</th>
+<th>OS↑</th>
+<th>SR↑</th>
+<th>SPL↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无 label balancing</td>
+<td>7.82</td>
+<td>47.5</td>
+<td>30.0</td>
+<td>25.1</td>
+</tr>
+<tr>
+<td>仅 RxR 训练（跨数据集）</td>
+<td>7.57</td>
+<td>40.8</td>
+<td>31.5</td>
+<td>27.8</td>
+</tr>
+<tr>
+<td>去掉 RxR</td>
+<td>6.11</td>
+<td>57.0</td>
+<td>47.7</td>
+<td>42.4</td>
+</tr>
+<tr>
+<td><strong>NaVILA †（完整）</strong></td>
+<td><strong>5.37</strong></td>
+<td><strong>57.6</strong></td>
+<td><strong>49.7</strong></td>
+<td><strong>45.5</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>label balancing 最关键</strong>：去掉后 SR 从 49.7 暴跌至 30.0（−19.7），说明 stop 等动作类别的均衡对导航训练非常重要。</li>
+<li>RxR 数据对 R2R-CE 贡献有限（去掉仅 −2.0 SR），但 RxR 本身训练可跨数据集迁移。</li>
+</ul>
+<h3 id="72-table-viii">7.2 人类漫游视频（Table VIII）</h3>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>NE↓</th>
+<th>OS↑</th>
+<th>SR↑</th>
+<th>SPL↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NaVILA †（无人类视频）</td>
+<td>5.37</td>
+<td>57.6</td>
+<td>49.7</td>
+<td>45.5</td>
+</tr>
+<tr>
+<td><strong>NaVILA（含人类视频）</strong></td>
+<td><strong>5.22</strong></td>
+<td><strong>62.5</strong></td>
+<td><strong>54.0</strong></td>
+<td><strong>49.0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>OS / SR / SPL 各提升约 4–5 个点；真实世界户外场景提升更明显（见 6.6）。</p>
+<h3 id="73-table-ix">7.3 记忆帧数（Table IX）</h3>
+<table>
+<thead>
+<tr>
+<th>记忆帧数</th>
+<th>NE↓</th>
+<th>OS↑</th>
+<th>SR↑</th>
+<th>SPL↑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NaVid</td>
+<td>5.47</td>
+<td>49.0</td>
+<td>37.0</td>
+<td>35.0</td>
+</tr>
+<tr>
+<td>NaVILA †（8 帧）</td>
+<td><strong>5.37</strong></td>
+<td>57.6</td>
+<td>49.7</td>
+<td>45.5</td>
+</tr>
+<tr>
+<td>NaVILA †（16 帧）</td>
+<td>5.63</td>
+<td>55.8</td>
+<td>48.6</td>
+<td>44.4</td>
+</tr>
+<tr>
+<td>NaVILA †（32 帧）</td>
+<td>5.74</td>
+<td>55.9</td>
+<td>49.5</td>
+<td>44.1</td>
+</tr>
+<tr>
+<td>NaVILA †（64 帧）</td>
+<td>5.63</td>
+<td>60.5</td>
+<td><strong>50.1</strong></td>
+<td><strong>45.4</strong></td>
+</tr>
+</tbody>
+</table>
+<p>8 帧已经覆盖多数指令时程；增加到 16/32 帧反而略降，64 帧在 SR / SPL 上略优（+0.4）但 NE / OS 更差、计算成本大增，因此仿真主结果用 8 帧、实机因延迟限制也用 8 帧。</p>
+<h2 id="_8">八、结论与意义</h2>
+<p>NaVILA 的核心主张是：<strong>动作不必表示为底层量化 token，用自然语言表示中层动作反而更适合 VLM</strong>。</p>
+<ol>
+<li><strong>表示层面：</strong> 语言形式的中层动作让 VLM 保持预训练的语言推理能力，同时支持把视频、QA 等异构数据纳入训练，避免对特定低层动作过拟合。</li>
+<li><strong>控制层面：</strong> 高层 VLA 与低层视觉运动策略解耦，各自在合适时间尺度运行；单阶段 PPO + LiDAR 高度图策略兼顾避障、透明物体与崎岖地形，且能零样本换到不同机器人。</li>
+<li><strong>数据层面：</strong> 人类第一人称漫游视频配上度量位姿估计，可直接为连续导航提供动作监督；label balancing、动作合并等工程细节影响很大。</li>
+<li><strong>评测层面：</strong> 提出含关节级物理控制的 VLN-CE-Isaac，指出 Habitat 式评测无法反映腿足机器人实际可通行性。</li>
+</ol>
+<h2 id="_9">九、局限与个人思考</h2>
+<ul>
+<li><strong>依赖 VLM 推理频率与帧数。</strong> 8B VLA 单张 4090 约 1 FPS，实机只能用 8 帧历史；虽然 AWQ 量化可加速并上机，但作者把机载部署列为未来工作，当前推理仍可能影响快速动态场景响应。</li>
+<li><strong>单目图像 VLM 的空间精度有限。</strong> 中层动作的距离/角度由 VLA 以文字给出，实际执行精度靠低层闭环；如果 VLA 给出的距离/角度本身偏差大，或指令需要精细定位（如“停在某个小物体前”），效果会受限。</li>
+<li><strong>无显式纠错 / 回退机制。</strong> 失败案例表明机器人一旦偏离路线就无法恢复；论文提出可用更大规模真实感仿真与显式推理数据改进，但未验证。</li>
+<li><strong>跨机器人只换低层策略，但需分别训练运动策略。</strong> 论文展示了同一 VLA 部署到 Go2、H1、Booster T1，但每个本体仍需各自的运动策略；人形机器人实机只在 Booster T1 上做了部分环境评测（Home 未测）。</li>
+<li><strong>人类视频的动作标签含噪。</strong> 依靠 MASt3R 度量位姿估计 + 熵采样提取动作，重建尺度误差、手持相机抖动与人体行走方式都可能引入偏差；论文未量化这部分噪声对训练的影响。</li>
+<li><strong>真实世界样本量有限。</strong> 25 条指令 × 3 次、单次实验设定，场景与任务种类仍有限，且对比基线是通用 GPT-4o 而非专用导航模型，绝对数值应谨慎解读。</li>
+<li><strong>VLN-CE-Isaac 只覆盖 R2R 场景的一个子集（1,077 条轨迹）</strong>，且尚未看到社区大规模复现；其难度与真实世界的相关性仍需验证。</li>
+</ul>
+<h2 id="_10">十、可借鉴点</h2>
+<ol>
+<li><strong>「语言作为中层动作」的接口设计</strong>：与其把动作量化成 token，不如让 VLM 输出带距离/角度的自然语言指令，下游控制器解析执行。这为任何「基础模型 + 底层控制」系统提供了简单而有效的解耦方式。</li>
+<li><strong>用文本提示区分历史帧与当前帧</strong>，不增加特殊 token，尽量保持输入输出都在语言域，便于复用预训练 VLM 的能力。</li>
+<li><strong>从人类第一人称视频生成连续导航数据</strong>：熵采样选关键片段 + 度量位姿估计恢复动作 + VLM/LLM 生成指令，这条流水线可迁移到其他具身任务的数据扩增。</li>
+<li><strong>label balancing 与动作合并</strong>：连续导航数据中 stop 等类别严重不均衡，且相邻小步动作可合并成更多样的距离取值；这类小细节对结果影响巨大（−19.7 SR）。</li>
+<li><strong>用 LiDAR 高度图而非 RGB/深度做避障感知</strong>：透明玻璃、强光、草地等场景下更稳健，且高度图可直接输入轻量 RL 策略，适合与高层语义 VLM 互补。</li>
+<li><strong>单阶段 RL 训练运动策略</strong>：直接交互、不做 teacher–student 蒸馏，吞吐高（&gt;60K FPS）且碰撞率显著更低；对算力有限的团队更易复现。</li>
+<li><strong>同时报告「高层指标」与「低层物理可行性」</strong>：提出 VLN-CE-Isaac 揭示 Habitat 中可穿过 10 cm 缝隙等不现实设定，提醒做具身导航要关注本体真正能否通行。</li>
+</ol>
+<h2 id="_11">十一、关联工作与关键词</h2>
+<ul>
+<li><strong>任务与基准：</strong> R2R、RxR、VLN-CE（Krantz et al., 2020）、ScanQA、VLN-CE-Isaac（本文提出）</li>
+<li><strong>VLA / 机器人基础模型：</strong> RT-2、OpenVLA、Open X-Embodiment、Octo、QUAR-VLA</li>
+<li><strong>VLN 对照方法：</strong> NaVid、ETPNav、HNR、BEVBert、GridMM、AO-Planner、LAW、CMA、Seq2Seq、NaviLLM、LEO、3D-LLM</li>
+<li><strong>空间推理 VLM：</strong> SpatialVLM、SpatialRGPT、VILA 系列</li>
+<li><strong>运动控制：</strong> PPO、Isaac Lab / Isaac Sim、ROA、域随机化</li>
+<li><strong>关键词：</strong> 腿式机器人导航、视觉语言动作模型（VLA）、中层语言动作、视觉运动策略、人类漫游视频、LiDAR 高度图、sim-to-real</li>
+</ul>
+<h2 id="_12">十二、引用格式</h2>
+<pre><code class="language-text">An-Chieh Cheng, Yandong Ji, Zhaojing Yang, Zaitian Gongye, Xueyan Zou,
+Jan Kautz, Erdem Bıyık, Hongxu Yin, Sifei Liu, and Xiaolong Wang.
+NaVILA: Legged Robot Vision-Language-Action Model for Navigation.
+In Robotics: Science and Systems (RSS), 2025.
+arXiv:2412.04453.
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.path", "navigation.top", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
